@@ -41,3 +41,41 @@ full_data <- cities %>%
     full_join(populations, by = "city") %>%
     full_join(plants, by = "population")
 ```
+
+
+Does Frequency of HCN-producing clover increase with distance from the city center?
+```{r Testing and Plotting Q1}
+#City as a random effect
+glm_mod_q1 <- glmer(hcn_binary ~ dist_city_centre_km + (1 | city/population), 
+data = full_data, 
+family = binomial(link = "logit"))
+
+anova(glm_mod_q1)
+
+#City as a fixed effect
+glm_fixed_city_mod <- glmer(hcn_binary ~ dist_city_centre_km * city + (1 | city:population), 
+data = full_data, 
+family = binomial)
+
+anova(glm_fixed_city_mod)
+
+library(tidyverse)
+#frequency of each of the populations 
+pop_summary <- full_data %>% 
+    group_by(city, population, dist_city_centre_km) %>%
+    summarise(
+        prop_hcn = mean(hcn_binary, na.rm = TRUE), 
+        n = n(), 
+        .groups = "drop"
+    )
+
+#plot by city 
+ggplot(full_data, aes(x = dist_city_centre_km, y = hcn_binary, colour = city, fill = city)) + 
+    geom_smooth(method = "glm", alpha = 0.5) + 
+    geom_point(data = pop_summary, aes(y = prop_hcn), alpha = 0.5) + 
+    labs( x = "Distance from city center", 
+    y = "Proportion of HCN-producing clover", 
+    colour = "City", 
+    fill = "City") + 
+        theme_minimal()
+```
