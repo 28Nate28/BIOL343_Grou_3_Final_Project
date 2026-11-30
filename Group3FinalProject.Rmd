@@ -35,4 +35,9 @@ table(populations$city) # # verify 10 populations per city
 plants <- plants %>% mutate(hcn_binary = case_when(hcn %in% c("+", "1") ~ 1, hcn %in% c("-", "0") ~ 0, TRUE ~ NA_real_)) # correction needed
 table(plants$hcn, plants$hcn_binary) # verify corrections
 table(plants$hcn_binary, useNA = "always")
+
+#combined data 
+full_data <- cities %>%
+    full_join(populations, by = "city") %>%
+    full_join(plants, by = "population")
 ```
