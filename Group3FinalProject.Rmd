@@ -36,3 +36,30 @@ plants <- plants %>% mutate(hcn_binary = case_when(hcn %in% c("+", "1") ~ 1, hcn
 table(plants$hcn, plants$hcn_binary) # verify corrections
 table(plants$hcn_binary, useNA = "always")
 ```
+
+# Joining the Data 
+```{r join} 
+populations$population <- gsub("Ott0", "Ott", populations$population) #Ottawa codes in populations.csv (01) and plants.csv (1) do not match 
+sum(!plants$population %in% populations$population) #test, should = 0 
+
+#join plants, populations, cities 
+
+clover <- left_join(plants, populations, by = "population")
+clover <- left_join(clover, cities, by = "city")
+dim(clover) # 600 rows 
+colSums(is.na(clover)) # 0 in every column 
+table(clover$city) # 200 in each city 
+
+#one row per population 
+PopGrp <- group_by(clover, population, city, dist_city_centre_km, impervious_pct, snow_cover_days, jan_mean_temp_C)
+
+pop_summary <- summarise(PopGrp,
+n_hcn = sum(hcn_binary),
+n_total = length(hcn_binary), 
+prop_hcn = mean(hcn_binary))
+
+pop_summary
+
+print(pop_summary, n = 30) 
+```
+#HCN results, site features, and climate were all in separate files, joined them by population and city codes. ottawa population codes were not universal, confirmed all 600 plants were kept in joining the files, summarised data to the 30 populations (true replicates)
