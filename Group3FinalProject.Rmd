@@ -1,3 +1,29 @@
+---
+title: "BIOL343 Final Project Coding Challange"
+author: "Group # — names and student numbers in the chunk below"
+date: "`r format(Sys.Date(), '%d %B %Y')`"
+output:
+  html_document:
+    toc: true
+    number_sections: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Remember to start Positpal
+Try to remember to stage your edits so you don't upload all of your recording snapshots onto GitHub.
+
+```
+install.packages("remotes")
+remotes::install_url("https://quantitative.bio/downloads/positpal.tar.gz", upgrade = "never")
+```
+
+```
+positpal::start("Group3FinalProject.Rmd")
+```
+
 # Importing and Cleaning Data
 ```{r import-clean}
 # load libraries
@@ -43,7 +69,7 @@ full_data <- cities %>%
 ```
 
 
-Does Frequency of HCN-producing clover increase with distance from the city center?
+# Does Frequency of HCN-producing clover increase with distance from the city center?
 ```{r Testing and Plotting Q1}
 #City as a random effect
 glm_mod_q1 <- glmer(hcn_binary ~ dist_city_centre_km + (1 | city/population), 
@@ -51,6 +77,7 @@ data = full_data,
 family = binomial(link = "logit"))
 
 anova(glm_mod_q1)
+summary(glm_mod_q1)
 
 #City as a fixed effect
 glm_fixed_city_mod <- glmer(hcn_binary ~ dist_city_centre_km * city + (1 | city:population), 
@@ -78,4 +105,38 @@ ggplot(full_data, aes(x = dist_city_centre_km, y = hcn_binary, colour = city, fi
     colour = "City", 
     fill = "City") + 
         theme_minimal()
+
+
+```
+
+
+# Is the urban–rural pattern the same in all three cities
+```{R  Question 2A}
+
+#lowkey not sure how to answer this one yet
+
+```
+
+# Is it better explained by distance from the city centre or by the amount of impervious surface?
+```{R Question 2B}
+
+# distance model - probability of producing HCN from distance from city centre.
+distance_mod = glm(data=full_data, hcn_binary ~ dist_city_centre_km + city, family = binomial)
+
+# Impervious Surface model - probability of HCN from amount of impervious surface
+impervious.surface_mod = glm(data = full_data, hcn_binary ~ impervious_pct + city, family = binomial)
+
+# model summary
+summary(distance_mod)
+summary(impervious.surface_mod)
+
+# Testing for which is the better model (lower value is better)
+AIC(distance_mod) # 483.6493
+AIC(impervious.surface_mod) # 471.7598
+# difference between both AIC values are >2, not equvilient. 
+# impervious.surface_mod is the better model.
+
+#BIC(distance_mod)
+#BIC(impervious.surface_mod)
+
 ```
