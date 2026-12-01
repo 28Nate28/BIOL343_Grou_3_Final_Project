@@ -36,46 +36,54 @@ plants <- plants %>% mutate(hcn_binary = case_when(hcn %in% c("+", "1") ~ 1, hcn
 table(plants$hcn, plants$hcn_binary) # verify corrections
 table(plants$hcn_binary, useNA = "always")
 
-#combined data 
-full_data <- cities %>%
-    full_join(populations, by = "city") %>%
-    full_join(plants, by = "population")
 ```
 
+# Joining the Data 
+#HCN results, site features, and climate were all in separate files, joined them by population and city codes. ottawa population codes were not universal, confirmed all 600 plants were kept in joining the files, summarised data to the 30 populations (true replicates)
+```{r join} 
+populations$population <- gsub("Ott0", "Ott", populations$population) #Ottawa codes in populations.csv (01) and plants.csv (1) do not match 
+sum(!plants$population %in% populations$population) #test, should = 0 
 
-Does Frequency of HCN-producing clover increase with distance from the city center?
-```{r Testing and Plotting Q1}
-#City as a random effect
-glm_mod_q1 <- glmer(hcn_binary ~ dist_city_centre_km + (1 | city/population), 
-data = full_data, 
-family = binomial(link = "logit"))
+#join plants, populations, cities 
 
-anova(glm_mod_q1)
+clover <- left_join(plants, populations, by = "population")
+clover <- left_join(clover, cities, by = "city")
+dim(clover) # 600 rows 
+colSums(is.na(clover)) # 0 in every column 
+table(clover$city) # 200 in each city 
 
-#City as a fixed effect
-glm_fixed_city_mod <- glmer(hcn_binary ~ dist_city_centre_km * city + (1 | city:population), 
-data = full_data, 
-family = binomial)
+#one row per population 
+PopGrp <- group_by(clover, population, city, dist_city_centre_km, impervious_pct, snow_cover_days, jan_mean_temp_C)
 
-anova(glm_fixed_city_mod)
+pop_summary <- summarise(PopGrp,
+n_hcn = sum(hcn_binary),
+n_total = length(hcn_binary), 
+prop_hcn = mean(hcn_binary))
 
-library(tidyverse)
-#frequency of each of the populations 
-pop_summary <- full_data %>% 
-    group_by(city, population, dist_city_centre_km) %>%
-    summarise(
-        prop_hcn = mean(hcn_binary, na.rm = TRUE), 
-        n = n(), 
-        .groups = "drop"
-    )
+pop_summary
+
+print(pop_summary, n = 30) 
+```
+
+# Question 1. Does Frequency of HCN-producing clover increase with distance from the city center?
+
+```{r Q1-models}
+#full model- distance + city (fixed), population (random)
+
+q1_mod <- glmer(hcn_binary ~ dist_city_centre_km + city + (1 | population), data = clover, family = binomial)
+summary(q1_mod) #z-test and p-value for dist_city_centre_km 
+
+#same model without distance 
+q1_null <- glmer(hcn_binary ~ city + (1 | population), data = clover, family = binomial)
+q1_null
+
+#likelihood-ratio test - Does adding distance improve the model? 
+anova(q1_null, q1_mod)
 
 #plot by city 
-ggplot(full_data, aes(x = dist_city_centre_km, y = hcn_binary, colour = city, fill = city)) + 
-    geom_smooth(method = "glm", alpha = 0.5) + 
-    geom_point(data = pop_summary, aes(y = prop_hcn), alpha = 0.5) + 
-    labs( x = "Distance from city center", 
-    y = "Proportion of HCN-producing clover", 
-    colour = "City", 
-    fill = "City") + 
-        theme_minimal()
+ggplot(aes(x = dist_city_centre_km, y = prop_hcn), data = pop_summary) + 
+    geom_point(aes(colour = city)) + 
+    geom_smooth(aes(colour = city), method = "lm", formula = y ~ x) + 
+    labs( x = "Distance from city centre (km)",  y = "Proportion of HCN-producing clover") +  
+    theme_minimal()
 ```
