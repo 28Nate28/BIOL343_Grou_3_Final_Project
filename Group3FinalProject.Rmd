@@ -1,4 +1,26 @@
-# Importing and Cleaning Data
+---
+title: "Title - work in progress"
+subtitle: "BIOL 343 Final Project"
+author: "Group 3"
+date: "`r format(Sys.Date(), '%B %d, %Y')`"
+output:
+    html_document:
+        toc: true
+        numbered_sections: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+    echo = TRUE,
+    message    = FALSE,
+    warning    = FALSE
+    )
+```
+
+# Introduction
+Intro blah blah... will be done later - Nate
+
+# Data Import and Inspection
 ```{r import-clean}
 # load libraries
 library(tidyverse)
@@ -32,18 +54,30 @@ table(plants$hcn, useNA = "always") # Count positive and negative HCN results
 table(plants$population) # verify 20 plants per population
 table(populations$city) # # verify 10 populations per city
 
+```
+
+**Inspection Revealed**
+- HCN was measured with different symbols, +/- in Mtl while 0/1 in Ott and Tor
+- Ottawa population codes were not universal amongst the three datasets (Ott1 in plants and Ott01 in populations dataset)
+
+# Data Cleaning
+```{r}
 plants <- plants %>% mutate(hcn_binary = case_when(hcn %in% c("+", "1") ~ 1, hcn %in% c("-", "0") ~ 0, TRUE ~ NA_real_)) # correction needed
 table(plants$hcn, plants$hcn_binary) # verify corrections
 table(plants$hcn_binary, useNA = "always")
 
+populations$population <- gsub("Ott0", "Ott", populations$population) #Ottawa codes in populations.csv (01) and plants.csv (1) do not match 
+sum(!plants$population %in% populations$population) #test, should = 0 
+
 ```
+
+**After Cleaning**
+- HCN should now be recorded as (0/1) across all datasets
+- Ottawa population codes should all be recorded as Ott1, Ott2 and so on
 
 # Joining the Data 
 #HCN results, site features, and climate were all in separate files, joined them by population and city codes. ottawa population codes were not universal, confirmed all 600 plants were kept in joining the files, summarised data to the 30 populations (true replicates)
 ```{r join} 
-populations$population <- gsub("Ott0", "Ott", populations$population) #Ottawa codes in populations.csv (01) and plants.csv (1) do not match 
-sum(!plants$population %in% populations$population) #test, should = 0 
-
 #join plants, populations, cities 
 
 clover <- left_join(plants, populations, by = "population")
@@ -65,8 +99,10 @@ pop_summary
 print(pop_summary, n = 30) 
 ```
 
-# Question 1. Does Frequency of HCN-producing clover increase with distance from the city center?
+**Joined Datasets**
+HCN results, site features and climate were in three separate files. Joined plants dataset with population datset by population code, then joined cities dataset using cities. Confirmed all 600 plants were kept in joining the files, summarised data to the 30 populations (true replicates)
 
+# Question 1. Does Frequency of HCN-producing clover increase with distance from the city center?
 ```{r Q1-models}
 #full model- distance + city (fixed), population (random)
 
