@@ -85,6 +85,7 @@ clover <- left_join(clover, cities, by = "city")
 dim(clover) # 600 rows 
 colSums(is.na(clover)) # 0 in every column 
 table(clover$city) # 200 in each city 
+>>>>>>> 950b9e22dd4529945b668854c6f1bf2864e18acb
 
 #one row per population 
 PopGrp <- group_by(clover, population, city, dist_city_centre_km, impervious_pct, snow_cover_days, jan_mean_temp_C)
@@ -135,9 +136,54 @@ q1_null
 anova(q1_null, q1_mod)
 
 #plot by city 
+<<<<<<< HEAD
+ggplot(full_data, aes(x = dist_city_centre_km, y = hcn_binary, colour = city, fill = city)) + 
+    geom_smooth(method = "glm", alpha = 0.5) + 
+    geom_point(data = pop_summary, aes(y = prop_hcn), alpha = 0.5) + 
+    labs( x = "Distance from city center", 
+    y = "Proportion of HCN-producing clover", 
+    colour = "City", 
+    fill = "City") + 
+        theme_minimal()
+
+
+=======
 ggplot(aes(x = dist_city_centre_km, y = prop_hcn), data = pop_summary) + 
     geom_point(aes(colour = city)) + 
     geom_smooth(aes(colour = city), method = "lm", formula = y ~ x) + 
     labs( x = "Distance from city centre (km)",  y = "Proportion of HCN-producing clover") +  
     theme_minimal()
+>>>>>>> 950b9e22dd4529945b668854c6f1bf2864e18acb
+```
+
+
+# Is the urban–rural pattern the same in all three cities
+```{R  Question 2A}
+
+#lowkey not sure how to answer this one yet
+
+```
+
+# Is it better explained by distance from the city centre or by the amount of impervious surface?
+```{R Question 2B}
+
+# distance model - probability of producing HCN from distance from city centre.
+distance_mod = glm(data=full_data, hcn_binary ~ dist_city_centre_km + city, family = binomial)
+
+# Impervious Surface model - probability of HCN from amount of impervious surface
+impervious.surface_mod = glm(data = full_data, hcn_binary ~ impervious_pct + city, family = binomial)
+
+# model summary
+summary(distance_mod)
+summary(impervious.surface_mod)
+
+# Testing for which is the better model (lower value is better)
+AIC(distance_mod) # 483.6493
+AIC(impervious.surface_mod) # 471.7598
+# difference between both AIC values are >2, not equvilient. 
+# impervious.surface_mod is the better model.
+
+#BIC(distance_mod)
+#BIC(impervious.surface_mod)
+
 ```
