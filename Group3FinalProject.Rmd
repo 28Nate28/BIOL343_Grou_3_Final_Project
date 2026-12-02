@@ -6,7 +6,7 @@ date: "`r format(Sys.Date(), '%B %d, %Y')`"
 output:
     html_document:
         toc: true
-        numbered_sections: true
+        number_sections: true
 ---
 
 ```{r setup, include=FALSE}
@@ -57,12 +57,12 @@ table(populations$city) # # verify 10 populations per city
 ```
 
 **Inspection Revealed**
-- HCN was measured with different symbols, +/- in Mtl while 0/1 in Ott and Tor
+- HCN was recorded with different symbols, 1/0 in Montreal but 0/1 in Ottawa and Toronto
 - Ottawa population codes were not universal amongst the three datasets (Ott1 in plants and Ott01 in populations dataset)
 
 # Data Cleaning
 ```{r}
-plants <- plants %>% mutate(hcn_binary = case_when(hcn %in% c("+", "1") ~ 1, hcn %in% c("-", "0") ~ 0, TRUE ~ NA_real_)) # correction needed
+plants <- plants %>% mutate(hcn_binary = case_when(hcn %in% c("+", "1") ~ 1, hcn %in% c("-", "0") ~ 0, TRUE ~ NA_real_)) 
 table(plants$hcn, plants$hcn_binary) # verify corrections
 table(plants$hcn_binary, useNA = "always")
 
@@ -99,8 +99,26 @@ pop_summary
 print(pop_summary, n = 30) 
 ```
 
-**Joined Datasets**
-HCN results, site features and climate were in three separate files. Joined plants dataset with population datset by population code, then joined cities dataset using cities. Confirmed all 600 plants were kept in joining the files, summarised data to the 30 populations (true replicates)
+# Data Exploration 
+Before modelling, we plotted HCN Frequency for each of the 30 populations against both predictors, checked whether the predictors are correlated, and summarised each city. 
+
+```{r-explore}
+#HCN freq vs distance from city centre
+
+#HCN frequency vs impervious surface 
+
+#are distance and impervious surface correlated? 
+
+#city level summary 
+
+```
+
+**Exploration revealed**
+- HCN frequency increases with distance from the city centre in all three cities, and decreases as impervious surface increases
+- Distance and impervious surface are strongly negatively correlated (r = ), so they can't be included in the same model. For Q2, we compare them in separate models. 
+- Ottawa's transect starts 16 km from the centre, while Toronto and Montreal include populations within 1-6 km, so Ottawa has no truly urban populations. 
+- Montreal has the most snow and the highest HCN frequency, but Ottawa has more snow than Toronto and the lowest HCN frequency. With only three cities, we sampled by a different crew, climate change can't be separated from other city differences, so we do not test them. 
+
 
 # Question 1. Does Frequency of HCN-producing clover increase with distance from the city center?
 ```{r Q1-models}
