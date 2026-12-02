@@ -136,24 +136,11 @@ q1_null
 anova(q1_null, q1_mod)
 
 #plot by city 
-<<<<<<< HEAD
-ggplot(full_data, aes(x = dist_city_centre_km, y = hcn_binary, colour = city, fill = city)) + 
-    geom_smooth(method = "glm", alpha = 0.5) + 
-    geom_point(data = pop_summary, aes(y = prop_hcn), alpha = 0.5) + 
-    labs( x = "Distance from city center", 
-    y = "Proportion of HCN-producing clover", 
-    colour = "City", 
-    fill = "City") + 
-        theme_minimal()
-
-
-=======
 ggplot(aes(x = dist_city_centre_km, y = prop_hcn), data = pop_summary) + 
     geom_point(aes(colour = city)) + 
     geom_smooth(aes(colour = city), method = "lm", formula = y ~ x) + 
     labs( x = "Distance from city centre (km)",  y = "Proportion of HCN-producing clover") +  
     theme_minimal()
->>>>>>> 950b9e22dd4529945b668854c6f1bf2864e18acb
 ```
 
 
