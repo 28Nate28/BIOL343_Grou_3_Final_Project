@@ -170,6 +170,16 @@ ggplot(pop_summary, aes(x = dist_city_centre_km, y = impervious_pct, colour = ci
   geom_point(size = 3) + geom_smooth(method = "lm", se = FALSE) +
   labs(x = "Distance from city centre (km)",y = "Impervious surface (%)", colour = "City") + theme_classic()
 
+#Correlation matrix
+EDA_vars <- pop_summary %>% ungroup() %>% select(prop_hcn, dist_city_centre_km, impervious_pct)
+
+str(EDA_vars)
+
+cor(EDA_vars)
+
+#Analysis revealed a strong negative correlation between distance from the city centre and impervious surface cover (r = -0.82), indicating that both variables describe a common urbanization gradient. HCN frequency was moderately positively correlated with distance (r = 0.47) and moderately negatively correlated with impervious surface (r = -0.54).
+
+
 #City level summary 
 pop_summary %>% group_by(city) %>% summarise(n_populations = n(),
     mean_distance = mean(dist_city_centre_km), mean_impervious = mean(impervious_pct),
@@ -229,15 +239,20 @@ distance_mod = glm(data=clover, hcn_binary ~ dist_city_centre_km + city, family 
 # Impervious Surface model - probability of HCN from amount of impervious surface
 impervious.surface_mod = glm(data = clover, hcn_binary ~ impervious_pct + city, family = binomial)
 
+# Both Model
+both_mod <- glm(hcn_binary ~ dist_city_centre_km + impervious_pct + city, data = clover, family = binomial)
+
 # model summary
 summary(distance_mod)
 summary(impervious.surface_mod)
+summary(both_mod)
 
 # Testing for which is the better model (lower value is better)
 AIC(distance_mod) # 717.3882
 AIC(impervious.surface_mod) # 707.1720
-# difference between both AIC values are >2, not equvilient. 
-# impervious.surface_mod is the better model.
+AIC(both_mod) # 707.6749
+# difference between AIC values for competing models are >2, not equivalent. 
+# impervious.surface_mod is the better model, adding distance does not meaningfully change impervious surface effects.
 
 #BIC(distance_mod)
 #BIC(impervious.surface_mod)
