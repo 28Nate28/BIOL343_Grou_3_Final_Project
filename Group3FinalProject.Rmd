@@ -85,7 +85,6 @@ clover <- left_join(clover, cities, by = "city")
 dim(clover) # 600 rows 
 colSums(is.na(clover)) # 0 in every column 
 table(clover$city) # 200 in each city 
->>>>>>> 950b9e22dd4529945b668854c6f1bf2864e18acb
 
 #one row per population 
 PopGrp <- group_by(clover, population, city, dist_city_centre_km, impervious_pct, snow_cover_days, jan_mean_temp_C)
