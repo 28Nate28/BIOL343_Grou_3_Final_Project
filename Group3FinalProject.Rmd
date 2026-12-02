@@ -17,14 +17,27 @@ knitr::opts_chunk$set(
     )
 ```
 
+# Remember to start Positpal
+Try to remember to stage your edits so you don't upload all of your recording snapshots onto GitHub.
+
+```
+install.packages("remotes")
+remotes::install_url("https://quantitative.bio/downloads/positpal.tar.gz", upgrade = "never")
+```
+
+```
+positpal::start("Group3FinalProject.Rmd")
+```
+
 # Introduction
 Intro blah blah... will be done later - Nate
 
 # Data Import and Inspection
 ```{r import-clean}
 # load libraries
-library(tidyverse)
-library(lme4)
+library("tidyverse")
+library("lme4")
+library("dplyr")
 
 # import data
 plants <- read.csv("https://raw.githubusercontent.com/28Nate28/BIOL343_Grou_3_Final_Project/refs/heads/main/plants.csv")
@@ -144,28 +157,28 @@ ggplot(aes(x = dist_city_centre_km, y = prop_hcn), data = pop_summary) +
 
 
 # Is the urban–rural pattern the same in all three cities
-```{R  Question 2A}
+```{r  Question 2A}
 
 #lowkey not sure how to answer this one yet
 
 ```
 
 # Is it better explained by distance from the city centre or by the amount of impervious surface?
-```{R Question 2B}
+```{r Question 2B}
 
 # distance model - probability of producing HCN from distance from city centre.
-distance_mod = glm(data=full_data, hcn_binary ~ dist_city_centre_km + city, family = binomial)
+distance_mod = glm(data=clover, hcn_binary ~ dist_city_centre_km + city, family = binomial)
 
 # Impervious Surface model - probability of HCN from amount of impervious surface
-impervious.surface_mod = glm(data = full_data, hcn_binary ~ impervious_pct + city, family = binomial)
+impervious.surface_mod = glm(data = clover, hcn_binary ~ impervious_pct + city, family = binomial)
 
 # model summary
 summary(distance_mod)
 summary(impervious.surface_mod)
 
 # Testing for which is the better model (lower value is better)
-AIC(distance_mod) # 483.6493
-AIC(impervious.surface_mod) # 471.7598
+AIC(distance_mod) # 717.3882
+AIC(impervious.surface_mod) # 707.1720
 # difference between both AIC values are >2, not equvilient. 
 # impervious.surface_mod is the better model.
 
