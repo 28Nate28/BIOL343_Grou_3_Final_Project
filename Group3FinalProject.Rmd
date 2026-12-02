@@ -66,12 +66,19 @@ unique(plants$hcn) # check possible HCN results
 table(plants$hcn, useNA = "always") # Count positive and negative HCN results
 table(plants$population) # verify 20 plants per population
 table(populations$city) # # verify 10 populations per city
+# check for invalid environmental values
+sum(populations$dist_city_centre_km<0)
+sum(populations$impervious_pct<0 | populations$impervious_pct>100)
+sum(cities$snow_cover_days<0 | cities$snow_cover_days>365)
 
 ```
 
 **Inspection Revealed**
 - HCN was recorded with different symbols, 1/0 in Montreal but 0/1 in Ottawa and Toronto
 - Ottawa population codes were not universal amongst the three datasets (Ott1 in plants and Ott01 in populations dataset)
+
+# Examine original HCN recording conventions by city
+plants %>% left_join(populations, by = "population") %>% count(city, hcn)
 
 # Data Cleaning
 ```{r}
@@ -81,6 +88,10 @@ table(plants$hcn_binary, useNA = "always")
 
 populations$population <- gsub("Ott0", "Ott", populations$population) #Ottawa codes in populations.csv (01) and plants.csv (1) do not match 
 sum(!plants$population %in% populations$population) #test, should = 0 
+
+sum(duplicated(populations$population)) # check for duplicate population codes after correction
+anti_join(plants, populations, by="population") # check for unmatched population codes
+anti_join(populations, cities, by="city") # check for unmatched city names
 
 ```
 
