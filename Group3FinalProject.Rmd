@@ -159,8 +159,14 @@ ggplot(aes(x = dist_city_centre_km, y = prop_hcn), data = pop_summary) +
 # Is the urban–rural pattern the same in all three cities
 ```{r  Question 2A}
 
-#lowkey not sure how to answer this one yet
+null_mod = glmer(data = clover, hcn_binary ~ dist_city_centre_km + city + (1|population), family = binomial)
 
+pattern_mod = glmer(data = clover, hcn_binary ~ dist_city_centre_km * city + (1|population), family = binomial)
+
+anova(null_mod, pattern_mod) # null hypothesis was not rejected.
+#             npar    AIC    BIC  logLik -2*log(L) Chisq Df Pr(>Chisq)
+#null_mod       5 708.56 730.55 -349.28    698.56                    
+#pattern_mod    7 708.51 739.29 -347.26    694.51 4.051  2     0.1319
 ```
 
 # Is it better explained by distance from the city centre or by the amount of impervious surface?
