@@ -65,7 +65,7 @@ sum(duplicated(cities$city))
 unique(plants$hcn) # check possible HCN results
 table(plants$hcn, useNA = "always") # Count positive and negative HCN results
 table(plants$population) # verify 20 plants per population
-table(populations$city) # # verify 10 populations per city
+table(populations$city) # verify 10 populations per city
 
 ```
 
@@ -113,16 +113,56 @@ print(pop_summary, n = 30)
 ```
 
 # Data Exploration 
-Before modelling, we plotted HCN Frequency for each of the 30 populations against both predictors, checked whether the predictors are correlated, and summarised each city. 
+Before modelling, we explored the data by summarizing and plotting mean HCN frequency and sampolign distance by city, plotting HCN Frequency for each of the 30 populations against both predictors, plotting both predictors together, checking whether the predictors are correlated, and summarised each city. 
 
-```{r-explore}
+```{r explore}
+#HCN frequency in each city
+#Create a summary of cities with mean HCN
+city_summary <- clover %>% group_by(city) %>% summarise(HCN_frequency = mean(hcn_binary))
+
+city_summary
+#Visualize it as a bar chart by city
+ggplot(city_summary, aes(x = city, y = HCN_frequency, fill = city)) + 
+    geom_col(show.legend = FALSE) + labs(x = "City", y = "Proportion HCN-producing") + theme_classic()
+
+#Distance distribution
+#Plot number of populations to distance from city centre, grouped by city
+ggplot(populations, aes(x = dist_city_centre_km, fill = city)) +
+  geom_histogram(bins = 10, colour = "black") + facet_wrap(~city) +
+  labs(x = "Distance from city centre (km)", y = "Number of populations") +
+  theme_classic()
+
 #HCN freq vs distance from city centre
+#Plot HCN frequency by distance from city centre for each city with correlation lines fitted by linear regression
+ggplot(pop_summary, aes(x = dist_city_centre_km, y = prop_hcn, colour = city)) +
+  geom_point(size = 3) + geom_smooth(method = "lm", se = FALSE) +
+  labs(x = "Distance from city centre (km)", y = "HCN frequency", colour = "City") +
+  theme_classic()
+
+#Distance vs impervious surface
+#Plot impervious surface percent by distance from city centre for each city with correlation lines fitted by linear regression
+ggplot(pop_summary, aes(x = dist_city_centre_km, y = impervious_pct, colour = city)) +
+  geom_point(size = 3) + geom_smooth(method = "lm", se = FALSE) +
+  labs(x = "Distance from city centre (km)", y = "Impervious surface (%)", colour = "City") + theme_classic()
 
 #HCN frequency vs impervious surface 
+#Plot HCN frequency by impervious surface percent for each city with correlation lines fitted by linear regression
+ggplot(pop_summary, aes(x = impervious_pct, y = prop_hcn, colour = city)) +
+  geom_point(size = 3) + geom_smooth(method = "lm", se = FALSE) +
+  labs(x = "Impervious surface (%)", y = "HCN frequency", colour = "City") +
+  theme_classic()
 
-#are distance and impervious surface correlated? 
+#Correlation between predictors
+cor(pop_summary$dist_city_centre_km, pop_summary$impervious_pct)
+#Visualize the relationship
+ggplot(pop_summary, aes(x = dist_city_centre_km, y = impervious_pct, colour = city)) +
+  geom_point(size = 3) + geom_smooth(method = "lm", se = FALSE) +
+  labs(x = "Distance from city centre (km)",y = "Impervious surface (%)", colour = "City") + theme_classic()
 
-#city level summary 
+#City level summary 
+pop_summary %>% group_by(city) %>% summarise(n_populations = n(),
+    mean_distance = mean(dist_city_centre_km), mean_impervious = mean(impervious_pct),
+    mean_hcn = mean(prop_hcn))
 
 ```
 

@@ -14,5 +14,5 @@ local({
 })
 if (interactive() && requireNamespace("positpal", quietly = TRUE) &&
     exists("resume", envir = asNamespace("positpal"), inherits = FALSE))
-  try(positpal::resume(c(".capture", "C:/Users/hungl/Documents/BIOL 343/BIOL343_Grou_3_Final_Project/.capture"), startup = TRUE, store = "20261130213325-65128600"), silent = TRUE)
+  try(positpal::resume(c(".capture", "C:/Users/bishg/Biol343Final/BIOL343_Group_3_Final_Project/.capture"), startup = TRUE, store = "20261202095846-294bb43d"), silent = TRUE)
 # <<< positpal auto-resume <<<
