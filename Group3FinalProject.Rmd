@@ -31,8 +31,8 @@ positpal::start("Group3FinalProject.Rmd")
 
 # Introduction
 Urbanization alters environments in many ways, including reduced snow cover, and may drive rapid evolution.
-White clover (*T. repens*) can exhibit cyanogenesis, where it generates hydrogen cyanide (HCN) in response to tissue damage to protect against herbivory.
-Reduced snow cover from increased temperatures as a result of climate change may alter the genetic frequency of cyanogenesis in *T. repens*.
+White clover (*T. repens*) can exhibit cyanogenesis, generating hydrogen cyanide (HCN) in response to tissue damage to protect against herbivory.
+Reduced snow cover from rising temperatures due to climate change may alter the genetic frequency of cyanogenesis in *T. repens*.
 We investigate the relationship between urbanization and cyanogenesis using a simulated dataset consisting of 600 *T. repens* individuals sampled from 30 populations across Toronto, Montreal and Ottawa.
 Specifically, we examine whether the frequency of HCN-producing plants increases with distance from the city centre, whether this relationship differs among cities, and whether distance from the city centre or impervious surface coverage better explains variation in cyanogenesis.
 
@@ -261,10 +261,13 @@ summary(both_mod)
 AIC(distance_mod) # 717.3882
 AIC(impervious.surface_mod) # 707.1720
 AIC(both_mod) # 707.6749
-# difference between AIC values for competing models are >2, not equivalent. 
-# impervious.surface_mod is the better model, adding distance does not meaningfully change impervious surface effects.
+# difference between AIC values for competing models is >2, not equivalent. 
+# impervious.surface_mod is the better model; adding distance does not meaningfully change impervious surface effects.
 
 ```
+
+# Question 2 Written Response
+The urban-rural pattern is the same across all three cities, as the ANOVA LRT gives $(lrt: X^2 = 4.051, df = 2, p = 0.132)$; we fail to reject the null hypothesis. We modelled the urban-rural pattern as the same and as different across all 3 cities (null_mod and pattern_mod), and tested whether the effects significantly interact.
 
 # Quality Checks
 ```{r quality-checks}
