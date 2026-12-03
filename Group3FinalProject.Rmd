@@ -139,6 +139,9 @@ city_summary
 ggplot(city_summary, aes(x = city, y = HCN_frequency, fill = city)) + 
     geom_col(show.legend = FALSE) + labs(x = "City", y = "Proportion HCN-producing") + theme_classic()
 
+ggplot(cities, aes(x = city, y = snow_cover_days, fill = city)) + 
+    geom_col(show.legend = FALSE) + labs(x = "City", y = "Snow cover (days per year)") + theme_classic()
+
 #Distance distribution
 #Plot number of populations to distance from city centre, grouped by city
 ggplot(populations, aes(x = dist_city_centre_km, fill = city)) +
