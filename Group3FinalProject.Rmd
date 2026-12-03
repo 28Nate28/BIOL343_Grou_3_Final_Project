@@ -227,7 +227,7 @@ ggplot(aes(x = dist_city_centre_km, y = prop_hcn), data = pop_summary) +
 ```
 
 
-# Is the urban–rural pattern the same in all three cities
+# Question 2A. Is the urban–rural pattern the same in all three cities
 ```{r  Question 2A}
 
 null_mod = glmer(data = clover, hcn_binary ~ dist_city_centre_km + city + (1|population), family = binomial)
@@ -240,7 +240,7 @@ anova(null_mod, pattern_mod) # fail to reject the null hypothesis.
 #pattern_mod    7 708.51 739.29 -347.26    694.51 4.051  2     0.1319
 ```
 
-# Is it better explained by distance from the city centre or by the amount of impervious surface?
+# Question 2B. Is it better explained by distance from the city centre or by the amount of impervious surface?
 ```{r Question 2B}
 
 # distance model - probability of producing HCN from distance from city centre.
@@ -265,6 +265,11 @@ AIC(both_mod) # 707.6749
 # impervious.surface_mod is the better model, adding distance does not meaningfully change impervious surface effects.
 
 ```
+
+
+# Question 2 Written Response
+The urban-rural pattern is the same across all three cities as, using ANOVA LRT, we get $(lrt: X^2 = 4.051, df = 2, p = 0.132)$; we fail to reject the null hypothesis. We modelled urban-rural pattern being the same and being different in all 3 cities, (null_mod and pattern_mod), and the tested if the effects have significant interactions with each other.
+
 
 # Quality Checks
 ```{r quality-checks}
