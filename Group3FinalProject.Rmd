@@ -109,8 +109,8 @@ anti_join(populations, cities, by="city") # check for unmatched city names
 ```{r join} 
 #join plants, populations, cities 
 
-clover <- left_join(plants, populations, by = "population")
-clover <- left_join(clover, cities, by = "city")
+clover <- full_join(plants, populations, by = "population")
+clover <- full_join(clover, cities, by = "city")
 dim(clover) # 600 rows 
 colSums(is.na(clover)) # 0 in every column 
 table(clover$city) # 200 in each city 
