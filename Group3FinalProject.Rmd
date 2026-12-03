@@ -29,6 +29,15 @@ remotes::install_url("https://quantitative.bio/downloads/positpal.tar.gz", upgra
 positpal::start("Group3FinalProject.Rmd")
 ```
 
+```{r-group members}
+# 1. Gigi McDiarmid - 20385910
+# 2. Li Hung - 20494782
+# 3. Nathan Rhodes - 20560116
+# 4. Grant Bishop - 20485713
+# 5. Maie Trinity Wyshynski - 20394829
+# 6. Anna Goldfarb - 20455917
+```
+
 # Introduction
 Urbanization alters environments in many ways, including reduced snow cover, and may drive rapid evolution.
 White clover (*T. repens*) can exhibit cyanogenesis, generating hydrogen cyanide (HCN) in response to tissue damage to protect against herbivory.
