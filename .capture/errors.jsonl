@@ -6,3 +6,20 @@
 {"chunk":null,"ts":"2026-12-02T19:53:51Z","pid":63168,"engine":"r","severity":"error","render":false,"text":"## Error: 'x' must be numeric"}
 {"chunk":null,"ts":"2026-12-02T19:55:50Z","pid":63168,"engine":"r","severity":"error","render":false,"text":"## Error: 'x' must be numeric"}
 {"chunk":null,"ts":"2026-12-02T19:55:55Z","pid":63168,"engine":"r","severity":"error","render":false,"text":"## Error: 'x' must be numeric"}
+{"chunk":null,"ts":"2026-12-02T20:08:28Z","pid":63168,"engine":"r","severity":"error","render":false,"text":"## Error: object 'impervious.surface_mod' not found"}
+{"chunk":null,"ts":"2026-12-02T20:09:01Z","pid":63168,"engine":"r","severity":"error","render":false,"text":"## Error: \u001b[1m\u001b[22mObjects of class \u001b[34m<glm>\u001b[39m are not supported by autoplot.\n\u001b[36mℹ\u001b[39m Have you loaded the required package?"}
+{"chunk":null,"ts":"2026-12-02T20:10:37Z","pid":63168,"engine":"r","severity":"error","render":false,"text":"## Error: \u001b[1m\u001b[22mObjects of class \u001b[34m<glm>\u001b[39m are not supported by autoplot.\n\u001b[36mℹ\u001b[39m Have you loaded the required package?"}
+{"chunk":null,"ts":"2026-12-02T20:11:14Z","pid":63168,"engine":"r","severity":"warning","render":false,"warning":"## Warning: package ‘ggfortify’ was built under R version 4.6.2"}
+{"chunk":null,"ts":"2026-12-02T20:11:41Z","pid":63168,"engine":"r","severity":"error","render":false,"text":"## Error: object 'mytilus' not found"}
+{"chunk":null,"ts":"2026-12-02T20:16:39Z","pid":63168,"engine":"r","severity":"error","render":false,"text":"## Error: could not find function \"overdisp_fun\""}
+{"chunk":null,"ts":"2026-12-02T20:16:51Z","pid":63168,"engine":"r","severity":"error","render":false,"text":"## Error: object 'model' not found"}
+{"chunk":null,"ts":"2026-12-02T20:16:52Z","pid":63168,"engine":"r","severity":"error","render":false,"text":"## Error: object 'rp' not found"}
+{"chunk":null,"ts":"2026-12-02T20:16:53Z","pid":63168,"engine":"r","severity":"error","render":false,"text":"## Error: object 'Pearson.chisq' not found"}
+{"chunk":null,"ts":"2026-12-02T20:16:54Z","pid":63168,"engine":"r","severity":"error","render":false,"text":"## Error: object 'ratio' not found"}
+{"chunk":null,"ts":"2026-12-02T20:17:01Z","pid":63168,"engine":"r","severity":"error","render":false,"text":"## Error: object 'rp' not found"}
+{"chunk":null,"ts":"2026-12-02T20:17:03Z","pid":63168,"engine":"r","severity":"error","render":false,"text":"## Error: object 'model' not found"}
+{"chunk":null,"ts":"2026-12-02T20:17:05Z","pid":63168,"engine":"r","severity":"error","render":false,"text":"## Error: object 'model' not found"}
+{"chunk":null,"ts":"2026-12-02T20:17:53Z","pid":63168,"engine":"r","severity":"error","render":false,"text":"## Error: could not find function \"overdisp_fun\""}
+{"chunk":null,"ts":"2026-12-03T14:19:11Z","pid":63168,"engine":"r","severity":"error","render":false,"text":"## Error: \u001b[1m\u001b[22mObjects of class \u001b[34m<glmerMod>\u001b[39m are not supported by autoplot.\n\u001b[36mℹ\u001b[39m Have you loaded the required package?"}
+{"chunk":null,"ts":"2026-12-03T14:19:54Z","pid":63168,"engine":"r","severity":"error","render":false,"text":"## Error: \u001b[1m\u001b[22mObjects of class \u001b[34m<glmerMod>\u001b[39m are not supported by autoplot.\n\u001b[36mℹ\u001b[39m Have you loaded the required package?"}
+{"chunk":null,"ts":"2026-12-03T16:47:17Z","pid":63168,"engine":"r","severity":"error","render":false,"text":"## Error: Syntax error: unexpected symbol"}
