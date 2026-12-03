@@ -39,11 +39,8 @@ positpal::start("Group3FinalProject.Rmd")
 ```
 
 # Introduction
-Urbanization alters environments in many ways, including reduced snow cover, and may drive rapid evolution.
-White clover (*T. repens*) can exhibit cyanogenesis, generating hydrogen cyanide (HCN) in response to tissue damage to protect against herbivory.
-Reduced snow cover from rising temperatures due to climate change may alter the genetic frequency of cyanogenesis in *T. repens*.
-We investigate the relationship between urbanization and cyanogenesis using a simulated dataset consisting of 600 *T. repens* individuals sampled from 30 populations across Toronto, Montreal and Ottawa.
-Specifically, we examine whether the frequency of HCN-producing plants increases with distance from the city centre, whether this relationship differs among cities, and whether distance from the city centre or impervious surface coverage better explains variation in cyanogenesis.
+Cities change the environments that species live in, and those changes can drive rapid evolution. White clover *(Trifolium repens)* is polymorphic for cyanogenesis, where some plants release hydrogen cyanide (HCN) when their leaves are damaged, which deters herbivores, while others do not. The trait is controlled by two genes, and HCN-producing plants are thought to be at a disadvantage where winters are cold and there is little snow to insulate them. Therefore, cities may select against cyanogenesis, since urban areas can have less snow cover and possibly fewer herbivores, which would increase the cost of producing HCN, and reduce its benefit. The Global Urban Evolution Project (GLUE) tested this idea by sampling 110,019 white clover plants along urban–rural transects in 160 cities worldwide and found urban–rural clines in cyanogenesis in many of them (Santangelo et al. 2022).
+We investigated this relationship using a simulated dataset of 600 T. repens plants from 30 populations along urban–rural transects in Toronto, Montreal and Ottawa (Colautti 2026) We first asked whether the frequency of HCN-producing plants increases with distance from the city centre, and then, whether this pattern is the same in all three cities, and whether it is better explained by distance from the city centre or by the amount of impervious surface. We predicted that HCN frequency would increase with distance from the city centre, and that impervious surface, as a measure of urbanization, would explain the pattern better than distance alone.
 
 # Data Import and Inspection
 ```{r import-clean}
