@@ -30,7 +30,7 @@ positpal::start("Group3FinalProject.Rmd")
 ```
 
 # Introduction
-Intro blah blah... will be done later - Nate
+Urbanization alters environments in many ways, including reduced snow cover, and may drive rapid evolution. White clover (*T. repens*) can exhibit cyanogenesis, where it generates hydrogen cyanide (HCN) in response to tissue damage to protect against herbivory. Reduced snow cover from increased temperatures as a result of climate change may alter the genetic frequency of cyanogenesis in *T. repens*. We investigate the relationship between urbanization and cyanogenesis using a simulated dataset consisting of 600 *T. repens* individuals sampled from 30 populations across Toronto, Montreal and Ottawa. Specifically, we examine whether the frequency of HCN-producing plants increases with distance from the city centre, whether this relationship differs among cities, and whether distance from the city centre or impervious surface coverage better explains variation in cyanogenesis.
 
 # Data Import and Inspection
 ```{r import-clean}
