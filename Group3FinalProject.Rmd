@@ -225,7 +225,8 @@ ggplot(aes(x = dist_city_centre_km, y = prop_hcn), data = pop_summary) +
     labs( x = "Distance from city centre (km)",  y = "Proportion of HCN-producing clover") +  
     theme_minimal()
 ```
-
+**Question 1: Does Frequency of HCN-producing clover increase with distance from the city center?**
+**Answer:** Yes, HCN frequency increased significantly with distance from the city centre (estimate = 0.061 ± 0.014 SE, z = 4.48, p < 0.001). For each additional kilometre from the centre, the odds of a plant being HCN-positive increased by about 6%. We fitted a generalized linear mixed model (GLMM) with a binomial family using `glmer`, because the response (`hcn_binary`) is yes/no for each plant (1 = HCN-positive, 0 = HCN-negative). The predictors were distance from the city centre (the effect being tested) and city. City was included as a fixed effect to account for differences among cities in baseline HCN frequency, climate and field crew. City was not treated as a random effect because there are too few (three) cities to estimate a random-effect variance. The 20 plants in each population grew at the same site and are not independent, so population was included as a random effect, to avoid pseudoreplication. Otherwise, the model would treat 600 plants as 600 independent tests of distance, when distance was only measured at 30 populations. Because the model includes a random effect, it is a mixed model, fitted with `glmer` rather than `glm`. To formally test the difference, we fitted an identical model, but removed the distance (same city term and population random effect), and compared the two with a likelihood-ratio test. Adding distance significantly improved the model (χ² = 15.947, df = 1, p < 0.001).
 
 # Is the urban–rural pattern the same in all three cities
 ```{r  Question 2A}
