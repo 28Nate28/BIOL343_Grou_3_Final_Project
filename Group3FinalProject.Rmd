@@ -1,5 +1,5 @@
 ---
-title: "Title - work in progress"
+title: "Urban Evolution of Cyanogenesis in White Clover (Trifolium repens) Across Three Canadian Cities"
 subtitle: "BIOL 343 Final Project"
 author: "Group 3"
 date: "`r format(Sys.Date(), '%B %d, %Y')`"
