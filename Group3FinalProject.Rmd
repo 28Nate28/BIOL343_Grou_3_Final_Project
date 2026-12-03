@@ -31,8 +31,8 @@ positpal::start("Group3FinalProject.Rmd")
 
 # Introduction
 Urbanization alters environments in many ways, including reduced snow cover, and may drive rapid evolution.
-White clover (*T. repens*) can exhibit cyanogenesis, where it generates hydrogen cyanide (HCN) in response to tissue damage to protect against herbivory.
-Reduced snow cover from increased temperatures as a result of climate change may alter the genetic frequency of cyanogenesis in *T. repens*.
+White clover (*T. repens*) can exhibit cyanogenesis, generating hydrogen cyanide (HCN) in response to tissue damage to protect against herbivory.
+Reduced snow cover from rising temperatures due to climate change may alter the genetic frequency of cyanogenesis in *T. repens*.
 We investigate the relationship between urbanization and cyanogenesis using a simulated dataset consisting of 600 *T. repens* individuals sampled from 30 populations across Toronto, Montreal and Ottawa.
 Specifically, we examine whether the frequency of HCN-producing plants increases with distance from the city centre, whether this relationship differs among cities, and whether distance from the city centre or impervious surface coverage better explains variation in cyanogenesis.
 
@@ -240,35 +240,47 @@ anova(null_mod, pattern_mod) # fail to reject the null hypothesis.
 #pattern_mod    7 708.51 739.29 -347.26    694.51 4.051  2     0.1319
 ```
 
+**Question 2 Written Response**
+The urban-rural pattern is the same across all three cities, as the ANOVA LRT gives $(lrt: X^2 = 4.051, df = 2, p = 0.132)$; we fail to reject the null hypothesis. We modelled the urban-rural pattern as the same and as different across all 3 cities (null_mod and pattern_mod), and tested whether the effects significantly interact.
+
 # Question 2B. Is it better explained by distance from the city centre or by the amount of impervious surface?
 ```{r Question 2B}
 
-# distance model - probability of producing HCN from distance from city centre.
-distance_mod = glm(data=clover, hcn_binary ~ dist_city_centre_km + city, family = binomial)
+# distance model is the q1_mod model in 
 
 # Impervious Surface model - probability of HCN from amount of impervious surface
-impervious.surface_mod = glm(data = clover, hcn_binary ~ impervious_pct + city, family = binomial)
+impervious.surface_mod = glmer(data = clover, hcn_binary ~ impervious_pct + city + (1|population), family = binomial)
 
 # Both Model
-both_mod <- glm(hcn_binary ~ dist_city_centre_km + impervious_pct + city, data = clover, family = binomial)
+both_mod <- glmer(hcn_binary ~ dist_city_centre_km + impervious_pct + city + (1|population), data = clover, family = binomial)
 
 # model summary
-summary(distance_mod)
+summary(q1_mod)
 summary(impervious.surface_mod)
 summary(both_mod)
 
 # Testing for which is the better model (lower value is better)
-AIC(distance_mod) # 717.3882
+AIC(q1_mod) # 717.3882
 AIC(impervious.surface_mod) # 707.1720
 AIC(both_mod) # 707.6749
 # difference between AIC values for competing models are >2, not equivalent. 
 # impervious.surface_mod is the better model, adding distance does not meaningfully change impervious surface effects.
 
+#does each predictor add anything to the other?
+anova(impervious.surface_mod, both_mod)
+anova(q1_mod, both_mod)
+
+#how strongly are these predictors related?
+cor.test(pop_summary$dist_city_centre_km, pop_summary$impervious_pct)
 ```
 
+**Analysis of 2B Revealed**
+The urban-rual pattern is better explained by impervious surface than by distance from city center.
 
-# Question 2 Written Response
-The urban-rural pattern is the same across all three cities as, using ANOVA LRT, we get $(lrt: X^2 = 4.051, df = 2, p = 0.132)$; we fail to reject the null hypothesis. We modelled urban-rural pattern being the same and being different in all 3 cities, (null_mod and pattern_mod), and the tested if the effects have significant interactions with each other.
+The impervious surface model fit the data better than the distance (AIC = 703.4 vs AIC = 708.6, respectively). The both model also supported impervious surface as the better fit (estiamte=-0.03 and p=0.01). Adding distance to the impervious model did not improve it (chi = 0.93, df = 1, and p = 0.34). 
+
+However, sites farther from the centre also have less pavement (r = -0.82), so the two cannot be fully separated and this conclusion should be treated with some caution.
+
 
 
 # Quality Checks
