@@ -224,7 +224,7 @@ null_mod = glmer(data = clover, hcn_binary ~ dist_city_centre_km + city + (1|pop
 
 pattern_mod = glmer(data = clover, hcn_binary ~ dist_city_centre_km * city + (1|population), family = binomial)
 
-anova(null_mod, pattern_mod) # null hypothesis was not rejected.
+anova(null_mod, pattern_mod) # fail to reject the null hypothesis.
 #             npar    AIC    BIC  logLik -2*log(L) Chisq Df Pr(>Chisq)
 #null_mod       5 708.56 730.55 -349.28    698.56                    
 #pattern_mod    7 708.51 739.29 -347.26    694.51 4.051  2     0.1319
@@ -253,8 +253,5 @@ AIC(impervious.surface_mod) # 707.1720
 AIC(both_mod) # 707.6749
 # difference between AIC values for competing models are >2, not equivalent. 
 # impervious.surface_mod is the better model, adding distance does not meaningfully change impervious surface effects.
-
-#BIC(distance_mod)
-#BIC(impervious.surface_mod)
 
 ```
