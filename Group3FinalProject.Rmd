@@ -138,7 +138,7 @@ print(pop_summary, n = 30)
 # Data Exploration 
 Before modelling, we explored the data by summarizing and plotting mean HCN frequency and sampling distance by city, plotting HCN Frequency for each of the 30 populations against both predictors, plotting both predictors together, checking whether the predictors are correlated, and summarised each city. 
 
-```{r explore}
+```{r explore, fig.cap = c("Figure 1. Bar chart of proportion of HCN producing plants by city, showing moderate variation in HCN production.", "Figure 2. Bar chart of snow cover days by city.", "Figure 3. Distribution of clover populations by distance to city centre , grouped by city.", "Figure 4. HCN frequency plotted against population distance from the city centre, coloured by city and overlayed with correlation lines fitted by linear regression.", "Figure 5. HCN frequency plotted against nearby impervious surface percent, couloured by city and overlayed with correlation lines fitted by linear regression.", "Figure 6. Percent of nearby impervious surface plotted against population distance from the city centre, coloured by city and overlayed with correlation lines fitted by linear regression.")}
 #HCN frequency in each city
 #Create a summary of cities with mean HCN
 city_summary <- clover %>% group_by(city, snow_cover_days) %>% summarise(HCN_frequency = mean(hcn_binary))
@@ -292,7 +292,7 @@ However, sites farther from the centre also have less pavement (r = -0.82), so t
 The urban-rural pattern is the same across all three cities, as the ANOVA LRT gives $(lrt: X^2 = 4.051, df = 2, p = 0.132)$; we fail to reject the null hypothesis. We modelled the urban-rural pattern as the same and as different across all 3 cities (null_mod and pattern_mod), and tested whether the effects significantly interact.
 
 # Quality Checks
-```{r quality-checks}
+```{r quality-checks, fig.cap = c("Figure 8. Diagnostic plots of impervious.surface_mod including residuals vs. fitted, normal Q-Q plot, scale-location plot, and plot of Cook's distance.", "Figure 9. Plot of residuals vs. fitted of q1_mod.", "Figure 10. Normal Q-Q plot of q1_mod", "Figure 11. Histogram of residuals for q1_mod.", "Figure 12. Histogram of residuals for impervious.surface_mod")}
 
 #Produce standard diagnostic plots
 autoplot(impervious.surface_mod, which = 1:4, data = clover, colour = 'city') + theme_classic()
