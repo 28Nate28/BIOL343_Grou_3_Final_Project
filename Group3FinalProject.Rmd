@@ -92,7 +92,7 @@ sum(cities$snow_cover_days<0 | cities$snow_cover_days>365)
 plants %>% left_join(populations, by = "population") %>% count(city, hcn)
 
 # Data Cleaning
-```{r-data cleaning}
+```{r data-cleaning}
 
 plants <- plants %>% mutate(hcn_binary = case_when(hcn %in% c("+", "1") ~ 1, hcn %in% c("-", "0") ~ 0, TRUE ~ NA_real_)) 
 table(plants$hcn, plants$hcn_binary) # verify corrections
@@ -250,7 +250,7 @@ anova(null_mod, pattern_mod) # fail to reject the null hypothesis.
 #pattern_mod    7 708.51 739.29 -347.26    694.51 4.051  2     0.1319
 ```
 
-**Question 2 Written Response**
+**Question 2A Written Response**
 There is no evidence that the urban-rural pattern differs across all three cities, as the ANOVA LRT gives $(lrt: X^2 = 4.051, df = 2, p = 0.132)$; we fail to reject the null hypothesis that distance effect was similar across Toronto, Montreal, and Ottawa. We modelled the urban-rural pattern as the same and as different across all 3 cities (null_mod and pattern_mod), and tested whether the effects significantly interact.
 
 # Question 2B. Is it better explained by distance from the city centre or by the amount of impervious surface?
@@ -292,7 +292,6 @@ The impervious surface model fit the data better than the distance (AIC = 703.4 
 However, sites farther from the centre also have less pavement (r = -0.82), so the two cannot be fully separated and this conclusion should be treated with some caution.
 
 
-
 # Quality Checks
 ```{r quality-checks, fig.cap = c("Figure 8. Diagnostic plots of impervious.surface_mod including residuals vs. fitted, normal Q-Q plot, scale-location plot, and plot of Cook's distance.", "Figure 9. Plot of residuals vs. fitted of q1_mod.", "Figure 10. Normal Q-Q plot of q1_mod", "Figure 11. Histogram of residuals for q1_mod.", "Figure 12. Histogram of residuals for impervious.surface_mod")}
 
@@ -324,6 +323,9 @@ sum(residuals(impervious.surface_mod, type = "pearson")^2) / df.residual(impervi
 
 #Overdispersion ratios were close to 1 for both the Question 1 model (0.95) and the impervious surface model (1.01), indicating no evidence of substantial overdispersion. This suggests that the binomial error structure provided an adequate fit to the data.
 ```
+
+# Quality Checks Report
+We evaluated if the fitted models described the data by examining model diagnostics and checking for overdispersion. Pearson residuals were taken from q1_mod under Question 1 and was plotted agasint fitted values to test for departures from normality; residuals were distributed around zero with no visable trend, which suggests that the relationship between response and predictors may have been properly represented by the model. Furthermore, the Q-Q plot showed moderate departures from normality in the tails. Because the response variable was binary and models were fit using binomial errors, perfect residual normality was not expected. Overdispersion was tested for by dividing Pearson chi-sqr stat by residual df. Overdispersion raios were close to 1 for both q1_mod and impervious-surface model, hence, there is no evidence of substantial overdispersion. Consequently, these diagnostic models suggests that the models provide a proper fit to the provided data.
 
 # Conclusion 
 HCN-producing clover became significantly more common with distance from the city centre (estimate = 0.061, p < 0.001; likelihood-ratio test χ² = 15.95, df = 1, p < 0.001), with the odds of a plant producing HCN increasing by about 6% per km of distance. This urban–rural pattern held across all three cities, with no significant difference in slope between Toronto, Montreal and Ottawa (distance × city interaction: χ² = 4.05, df = 2, p = 0.13). Impervious surfaces explained the pattern better than distance did (ΔAIC = 5.2), and once impervious surface was in the model, adding distance did not improve it further (χ² = 0.93, df = 1, p = 0.34). This suggests that the amount of urban development around a site, rather than its distance from the centre itself, is what aligns with the decline in HCN frequency. Our results point in the same direction as the urban–rural clines found worldwide by GLUE (Santangelo et al. 2022), although our effect sizes can't be compared directly because the data are simulated.
