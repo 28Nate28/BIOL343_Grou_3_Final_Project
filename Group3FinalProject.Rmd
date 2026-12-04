@@ -251,7 +251,7 @@ anova(null_mod, pattern_mod) # fail to reject the null hypothesis.
 ```
 
 **Question 2 Written Response**
-The urban-rural pattern is the same across all three cities, as the ANOVA LRT gives $(lrt: X^2 = 4.051, df = 2, p = 0.132)$; we fail to reject the null hypothesis. We modelled the urban-rural pattern as the same and as different across all 3 cities (null_mod and pattern_mod), and tested whether the effects significantly interact.
+There is no evidence that the urban-rural pattern differs across all three cities, as the ANOVA LRT gives $(lrt: X^2 = 4.051, df = 2, p = 0.132)$; we fail to reject the null hypothesis that distance effect was similar across Toronto, Montreal, and Ottawa. We modelled the urban-rural pattern as the same and as different across all 3 cities (null_mod and pattern_mod), and tested whether the effects significantly interact.
 
 # Question 2B. Is it better explained by distance from the city centre or by the amount of impervious surface?
 ```{r Question 2B}
@@ -324,7 +324,6 @@ sum(residuals(impervious.surface_mod, type = "pearson")^2) / df.residual(impervi
 
 #Overdispersion ratios were close to 1 for both the Question 1 model (0.95) and the impervious surface model (1.01), indicating no evidence of substantial overdispersion. This suggests that the binomial error structure provided an adequate fit to the data.
 ```
-**Quality Checks Explained:**
 
 # Conclusion 
 HCN-producing clover became significantly more common with distance from the city centre (estimate = 0.061, p < 0.001; likelihood-ratio test χ² = 15.95, df = 1, p < 0.001), with the odds of a plant producing HCN increasing by about 6% per km of distance. This urban–rural pattern held across all three cities, with no significant difference in slope between Toronto, Montreal and Ottawa (distance × city interaction: χ² = 4.05, df = 2, p = 0.13). Impervious surfaces explained the pattern better than distance did (ΔAIC = 5.2), and once impervious surface was in the model, adding distance did not improve it further (χ² = 0.93, df = 1, p = 0.34). This suggests that the amount of urban development around a site, rather than its distance from the centre itself, is what aligns with the decline in HCN frequency. Our results point in the same direction as the urban–rural clines found worldwide by GLUE (Santangelo et al. 2022), although our effect sizes can't be compared directly because the data are simulated.
