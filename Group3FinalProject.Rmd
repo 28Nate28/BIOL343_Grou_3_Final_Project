@@ -48,7 +48,6 @@ We investigated this relationship using a simulated dataset of 600 T. repens pla
 library("tidyverse")
 library("lme4")
 library("dplyr")
-library(ggfortify)
 
 # import data
 plants <- read.csv("https://raw.githubusercontent.com/28Nate28/BIOL343_Grou_3_Final_Project/refs/heads/main/plants.csv")
@@ -251,7 +250,7 @@ anova(null_mod, pattern_mod) # fail to reject the null hypothesis.
 ```
 
 **Question 2 Written Response**
-There is no evidence that the urban-rural pattern differs across all three cities, as the ANOVA LRT gives $(lrt: X^2 = 4.051, df = 2, p = 0.132)$; we fail to reject the null hypothesis that distance effect was similar across Toronto, Montreal, and Ottawa. We modelled the urban-rural pattern as the same and as different across all 3 cities (null_mod and pattern_mod), and tested whether the effects significantly interact.
+There is no evidence that the urban-rural pattern differs across all three cities, as the ANOVA LRT gives $(lrt: X^2 = 4.051, df = 2, p = 0.132)$; we fail to reject the null hypothesis that distance effect was similar across Toronto, Montreal, and Ottawa. To test this, we compared a model that assumed a common distance effect across all three cities (null_mod) and with a model that included a city-by-distance interaction (pattern_mod), allowing the urban-rural pattern to vary among cities. The interaction did not significantly improve model fit, indicating that the relationship between HC freq. and dist. from the city centre was similar across all three cities.
 
 # Question 2B. Is it better explained by distance from the city centre or by the amount of impervious surface?
 ```{r Question 2B}
@@ -293,14 +292,10 @@ However, sites farther from the centre also have less pavement (r = -0.82), so t
 
 
 # Quality Checks
-```{r quality-checks, fig.cap = c("Figure 8. Diagnostic plots of impervious.surface_mod including residuals vs. fitted, normal Q-Q plot, scale-location plot, and plot of Cook's distance.", "Figure 9. Plot of residuals vs. fitted of q1_mod.", "Figure 10. Normal Q-Q plot of q1_mod", "Figure 11. Histogram of residuals for q1_mod.", "Figure 12. Histogram of residuals for impervious.surface_mod")}
-
-#Produce standard diagnostic plots
-autoplot(impervious.surface_mod, which = 1:4, data = clover, colour = 'city') + theme_classic()
+```{r quality-checks, fig.cap = c("Figure 8. Diagnostic plots of impervious.surface_mod including residuals vs. fitted, normal Q-Q plot, scale-location plot.", "Figure 9. Plot of residuals vs. fitted of q1_mod.", "Figure 10. Normal Q-Q plot of q1_mod", "Figure 11. Histogram of residuals for q1_mod.", "Figure 12. Histogram of residuals for impervious.surface_mod")}
 
 #Residuals were distributed around zero across the range of fitted values, with no strong evidence of non-linearity or systematic bias.
 #The Q-Q plot showed moderate departures from normality in the tails. Because the response variable was binary and models were fit using binomial errors, perfect residual normality was not expected.
-#Cook's distance values indicated no highly influential observations capable of disproportionately affecting parameter estimates.
 
 q1_resid <- residuals(q1_mod, type = "pearson")
 q1_fitted <- fitted(q1_mod)
@@ -325,7 +320,7 @@ sum(residuals(impervious.surface_mod, type = "pearson")^2) / df.residual(impervi
 ```
 
 # Quality Checks Report
-We evaluated if the fitted models described the data by examining model diagnostics and checking for overdispersion. Pearson residuals were taken from q1_mod under Question 1 and was plotted agasint fitted values to test for departures from normality; residuals were distributed around zero with no visable trend, which suggests that the relationship between response and predictors may have been properly represented by the model. Furthermore, the Q-Q plot showed moderate departures from normality in the tails. Cook's distance values indicated no highly influential observations capable of disproportionately affecting parameter estimates. Because the response variable was binary and models were fit using binomial errors, perfect residual normality was not expected. Overdispersion was tested for by dividing Pearson chi-sqr stat by residual df. Overdispersion raios were close to 1 for both q1_mod and impervious-surface model, hence, there is no evidence of substantial overdispersion. Consequently, these diagnostic models suggests that the models provide a proper fit to the provided data.
+We evaluated if the fitted models described the data by examining model diagnostics and checking for overdispersion. Pearson residuals from q1_mod were plotted against fitted values to assess model fit and identify any systematic patterns or departures from model assumption; residuals were distributed around zero with no visable trend, which suggests that the relationship between response and predictors may have been properly represented by the model. Furthermore, the Q-Q plot showed moderate departures from normality in the tails. Because the response variable was binary and models were fit using binomial errors, perfect residual normality was not expected. Overdispersion was tested for by dividing Pearson chi-sqr stat by residual df. Overdispersion raios were close to 1 for both q1_mod and impervious-surface model, hence, there is no evidence of substantial overdispersion. Consequently, these diagnostic models suggests that the models provide a proper fit to the provided data.
 
 # Conclusion 
 HCN-producing clover became significantly more common with distance from the city centre (estimate = 0.061, p < 0.001; likelihood-ratio test χ² = 15.95, df = 1, p < 0.001), with the odds of a plant producing HCN increasing by about 6% per km of distance. This urban–rural pattern held across all three cities, with no significant difference in slope between Toronto, Montreal and Ottawa (distance × city interaction: χ² = 4.05, df = 2, p = 0.13). Impervious surfaces explained the pattern better than distance did (ΔAIC = 5.2), and once impervious surface was in the model, adding distance did not improve it further (χ² = 0.93, df = 1, p = 0.34). This suggests that the amount of urban development around a site, rather than its distance from the centre itself, is what aligns with the decline in HCN frequency. Our results point in the same direction as the urban–rural clines found worldwide by GLUE (Santangelo et al. 2022), although our effect sizes can't be compared directly because the data are simulated.
