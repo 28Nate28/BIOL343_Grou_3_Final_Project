@@ -1,5 +1,5 @@
 ---
-title: "Title - work in progress"
+title: "Urban Evolution of Cyanogenesis in White Clover (Trifolium repens) Across Three Canadian Cities"
 subtitle: "BIOL 343 Final Project"
 author: "Group 3"
 date: "`r format(Sys.Date(), '%B %d, %Y')`"
@@ -29,12 +29,18 @@ remotes::install_url("https://quantitative.bio/downloads/positpal.tar.gz", upgra
 positpal::start("Group3FinalProject.Rmd")
 ```
 
+```{r-group members}
+# 1. Gigi McDiarmid - 20385910
+# 2. Li Hung - 20494782
+# 3. Nathan Rhodes - 20560116
+# 4. Grant Bishop - 20485713
+# 5. Maie Trinity Wyshynski - 20394829
+# 6. Anna Goldfarb - 20455917
+```
+
 # Introduction
-Urbanization alters environments in many ways, including reduced snow cover, and may drive rapid evolution.
-White clover (*T. repens*) can exhibit cyanogenesis, generating hydrogen cyanide (HCN) in response to tissue damage to protect against herbivory.
-Reduced snow cover from rising temperatures due to climate change may alter the genetic frequency of cyanogenesis in *T. repens*.
-We investigate the relationship between urbanization and cyanogenesis using a simulated dataset consisting of 600 *T. repens* individuals sampled from 30 populations across Toronto, Montreal and Ottawa.
-Specifically, we examine whether the frequency of HCN-producing plants increases with distance from the city centre, whether this relationship differs among cities, and whether distance from the city centre or impervious surface coverage better explains variation in cyanogenesis.
+Cities change the environments that species live in, and those changes can drive rapid evolution. White clover *(Trifolium repens)* is polymorphic for cyanogenesis, where some plants release hydrogen cyanide (HCN) when their leaves are damaged, which deters herbivores, while others do not. The trait is controlled by two genes, and HCN-producing plants are thought to be at a disadvantage where winters are cold and there is little snow to insulate them. Therefore, cities may select against cyanogenesis, since urban areas can have less snow cover and possibly fewer herbivores, which would increase the cost of producing HCN, and reduce its benefit. The Global Urban Evolution Project (GLUE) tested this idea by sampling 110,019 white clover plants along urban–rural transects in 160 cities worldwide and found urban–rural clines in cyanogenesis in many of them (Santangelo et al. 2022).
+We investigated this relationship using a simulated dataset of 600 T. repens plants from 30 populations along urban–rural transects in Toronto, Montreal and Ottawa (Colautti 2026) We first asked whether the frequency of HCN-producing plants increases with distance from the city centre, and then, whether this pattern is the same in all three cities, and whether it is better explained by distance from the city centre or by the amount of impervious surface. We predicted that HCN frequency would increase with distance from the city centre, and that impervious surface, as a measure of urbanization, would explain the pattern better than distance alone.
 
 # Data Import and Inspection
 ```{r import-clean}
@@ -86,7 +92,8 @@ sum(cities$snow_cover_days<0 | cities$snow_cover_days>365)
 plants %>% left_join(populations, by = "population") %>% count(city, hcn)
 
 # Data Cleaning
-```{r}
+```{r-data cleaning}
+
 plants <- plants %>% mutate(hcn_binary = case_when(hcn %in% c("+", "1") ~ 1, hcn %in% c("-", "0") ~ 0, TRUE ~ NA_real_)) 
 table(plants$hcn, plants$hcn_binary) # verify corrections
 table(plants$hcn_binary, useNA = "always")
@@ -97,7 +104,6 @@ sum(!plants$population %in% populations$population) #test, should = 0
 sum(duplicated(populations$population)) # check for duplicate population codes after correction
 anti_join(plants, populations, by="population") # check for unmatched population codes
 anti_join(populations, cities, by="city") # check for unmatched city names
-
 ```
 
 **After Cleaning**
@@ -105,7 +111,8 @@ anti_join(populations, cities, by="city") # check for unmatched city names
 - Ottawa population codes should all be recorded as Ott1, Ott2 and so on
 
 # Joining the Data 
-#HCN results, site features, and climate were all in separate files, joined them by population and city codes. ottawa population codes were not universal, confirmed all 600 plants were kept in joining the files, summarised data to the 30 populations (true replicates)
+HCN results, site features, and climate were all in separate files, joined them by population and city codes. ottawa population codes were not universal, confirmed all 600 plants were kept in joining the files, summarised data to the 30 populations (true replicates). 
+
 ```{r join} 
 #join plants, populations, cities 
 
@@ -129,9 +136,9 @@ print(pop_summary, n = 30)
 ```
 
 # Data Exploration 
-Before modelling, we explored the data by summarizing and plotting mean HCN frequency and sampolign distance by city, plotting HCN Frequency for each of the 30 populations against both predictors, plotting both predictors together, checking whether the predictors are correlated, and summarised each city. 
+Before modelling, we explored the data by summarizing and plotting mean HCN frequency and sampling distance by city, plotting HCN Frequency for each of the 30 populations against both predictors, plotting both predictors together, checking whether the predictors are correlated, and summarised each city. 
 
-```{r explore}
+```{r explore, fig.cap = c("Figure 1. Bar chart of proportion of HCN producing plants by city, showing moderate variation in HCN production.", "Figure 2. Bar chart of snow cover days by city.", "Figure 3. Distribution of clover populations by distance to city centre , grouped by city.", "Figure 4. HCN frequency plotted against population distance from the city centre, coloured by city and overlayed with correlation lines fitted by linear regression.", "Figure 5. HCN frequency plotted against nearby impervious surface percent, couloured by city and overlayed with correlation lines fitted by linear regression.", "Figure 6. Percent of nearby impervious surface plotted against population distance from the city centre, coloured by city and overlayed with correlation lines fitted by linear regression.")}
 #HCN frequency in each city
 #Create a summary of cities with mean HCN
 city_summary <- clover %>% group_by(city, snow_cover_days) %>% summarise(HCN_frequency = mean(hcn_binary))
@@ -225,7 +232,10 @@ ggplot(aes(x = dist_city_centre_km, y = prop_hcn), data = pop_summary) +
     labs( x = "Distance from city centre (km)",  y = "Proportion of HCN-producing clover") +  
     theme_minimal()
 ```
+**Figure:** Proportion of HCN-positive plants (n=20) in each of the 30 populations against distance from the city centre, coloured by city. HCN frequency increases with distance in all three cities, matching the urban–rural cline the model detected. Montreal has the highest overall HCN frequency and Ottawa the lowest, consistent with the city effects in the model. Ottawa's populations begin about 16 km from the centre because its transect did not sample the urban core. Lines are linear trends (± 95% CI) shown for visualization only, where Montreal's line exceeds 1, which a true proportion cannot. Statistical results come from the binomial GLMM, not these lines. 
 
+**Question 1: Does Frequency of HCN-producing clover increase with distance from the city center?**
+**Answer:** Yes, HCN frequency increased significantly with distance from the city centre (estimate = 0.061 ± 0.014 SE, z = 4.48, p < 0.001). For each additional kilometre from the centre, the odds of a plant being HCN-positive increased by about 6%. We fitted a generalized linear mixed model (GLMM) with a binomial family using `glmer`, because the response (`hcn_binary`) is yes/no for each plant (1 = HCN-positive, 0 = HCN-negative). The predictors were distance from the city centre (the effect being tested) and city. City was included as a fixed effect to account for differences among cities in baseline HCN frequency, climate and field crew. City was not treated as a random effect because there are too few (three) cities to estimate a random-effect variance. The 20 plants in each population grew at the same site and are not independent, so population was included as a random effect, to avoid pseudoreplication. Otherwise, the model would treat 600 plants as 600 independent tests of distance, when distance was only measured at 30 populations. Because the model includes a random effect, it is a mixed model, fitted with `glmer` rather than `glm`. To formally test the difference, we fitted an identical model, but removed the distance (same city term and population random effect), and compared the two with a likelihood-ratio test. Adding distance significantly improved the model (χ² = 15.947, df = 1, p < 0.001).
 
 # Question 2A. Is the urban–rural pattern the same in all three cities
 ```{r  Question 2A}
@@ -260,9 +270,9 @@ summary(impervious.surface_mod)
 summary(both_mod)
 
 # Testing for which is the better model (lower value is better)
-AIC(q1_mod) # 717.3882
-AIC(impervious.surface_mod) # 707.1720
-AIC(both_mod) # 707.6749
+AIC(q1_mod)
+AIC(impervious.surface_mod) 
+AIC(both_mod) 
 # difference between AIC values for competing models are >2, not equivalent. 
 # impervious.surface_mod is the better model, adding distance does not meaningfully change impervious surface effects.
 
@@ -275,16 +285,16 @@ cor.test(pop_summary$dist_city_centre_km, pop_summary$impervious_pct)
 ```
 
 **Analysis of 2B Revealed**
-The urban-rual pattern is better explained by impervious surface than by distance from city center.
+The urban-rural pattern is better explained by impervious surface than by distance from city center.
 
-The impervious surface model fit the data better than the distance (AIC = 703.4 vs AIC = 708.6, respectively). The both model also supported impervious surface as the better fit (estiamte=-0.03 and p=0.01). Adding distance to the impervious model did not improve it (chi = 0.93, df = 1, and p = 0.34). 
+The impervious surface model fit the data better than the distance (AIC = 703.4 vs AIC = 708.6, respectively). The both model also supported impervious surface as the better fit (estimate = -0.03 and p = 0.01). Adding distance to the impervious model did not improve it (chi = 0.93, df = 1, and p = 0.34). 
 
 However, sites farther from the centre also have less pavement (r = -0.82), so the two cannot be fully separated and this conclusion should be treated with some caution.
 
 
 
 # Quality Checks
-```{r quality-checks}
+```{r quality-checks, fig.cap = c("Figure 8. Diagnostic plots of impervious.surface_mod including residuals vs. fitted, normal Q-Q plot, scale-location plot, and plot of Cook's distance.", "Figure 9. Plot of residuals vs. fitted of q1_mod.", "Figure 10. Normal Q-Q plot of q1_mod", "Figure 11. Histogram of residuals for q1_mod.", "Figure 12. Histogram of residuals for impervious.surface_mod")}
 
 #Produce standard diagnostic plots
 autoplot(impervious.surface_mod, which = 1:4, data = clover, colour = 'city') + theme_classic()
@@ -314,3 +324,8 @@ sum(residuals(impervious.surface_mod, type = "pearson")^2) / df.residual(impervi
 
 #Overdispersion ratios were close to 1 for both the Question 1 model (0.95) and the impervious surface model (1.01), indicating no evidence of substantial overdispersion. This suggests that the binomial error structure provided an adequate fit to the data.
 ```
+**Quality Checks Explained:**
+
+# Conclusion 
+HCN-producing clover became significantly more common with distance from the city centre (estimate = 0.061, p < 0.001; likelihood-ratio test χ² = 15.95, df = 1, p < 0.001), with the odds of a plant producing HCN increasing by about 6% per km of distance. This urban–rural pattern held across all three cities, with no significant difference in slope between Toronto, Montreal and Ottawa (distance × city interaction: χ² = 4.05, df = 2, p = 0.13). Impervious surfaces explained the pattern better than distance did (ΔAIC = 5.2), and once impervious surface was in the model, adding distance did not improve it further (χ² = 0.93, df = 1, p = 0.34). This suggests that the amount of urban development around a site, rather than its distance from the centre itself, is what aligns with the decline in HCN frequency. Our results point in the same direction as the urban–rural clines found worldwide by GLUE (Santangelo et al. 2022), although our effect sizes can't be compared directly because the data are simulated.
+These conclusions come with some limitations. With only three cities, we couldn't test whether snow cover or winter temperature explain the differences between cities, and because each city had its own field crew, some of those differences may be due to  sampling, rather than biology. Ottawa's transect never reached the urban core (its closest population was 16 km out), which limits comparisons near city centres. Distance and impervious surface were also strongly correlated (r = −0.82), so their effects can't be fully separated. Finally, this was an observational survey. The patterns are consistent with cities selecting against cyanogenesis, but they actually can't establish the cause.
